@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candle Coffee — Атмосферная кофейня в Краснодаре</title>
+    <meta
+      name="description"
+      content="Уютная кофейня с приятной атмосферой. Качественный кофе, вкусная еда, удобные кресла. Открыто до 23:00." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">Candle Coffee</div>
+          <nav class="nav">
+            <a href="#about" class="nav-link">О нас</a>
+            <a href="#menu" class="nav-link">Меню</a>
+            <a href="#reviews" class="nav-link">Отзывы</a>
+            <a href="#location" class="nav-link">Контакты</a>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <nav class="mobile-nav">
+        <a href="#about" class="mobile-nav-link">О нас</a>
+        <a href="#menu" class="mobile-nav-link">Меню</a>
+        <a href="#reviews" class="mobile-nav-link">Отзывы</a>
+        <a href="#location" class="mobile-nav-link">Контакты</a>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div
+        class="hero-image"
+        style="background-image: url('assets/entrance.webp')"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">Атмосфера, которую вы запомните</h1>
+          <p class="hero-subtitle">
+            Кофейня с приятной музыкой, удобными креслами и вниманием к деталям
+          </p>
+          <div class="hero-hours">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle
+                cx="10"
+                cy="10"
+                r="8"
+                stroke="currentColor"
+                stroke-width="1.5" />
+              <path
+                d="M10 6V10L13 13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round" />
+            </svg>
+            <span>Открыто до 23:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Кофейня Candle Coffee</h2>
+          <p class="section-subtitle">
+            Уютное место с приятной атмосферой, где можно поработать за
+            ноутбуком или спокойно встретиться с друзьями
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M8 14C8 10.6863 10.6863 8 14 8H18C21.3137 8 24 10.6863 24 14V26H8V14Z"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <path
+                  d="M12 8C12 6.89543 12.8954 6 14 6H18C19.1046 6 20 6.89543 20 8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+                <path
+                  d="M8 18H4C3.44772 18 3 18.4477 3 19V20C3 21.1046 3.89543 22 5 22H8"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <path
+                  d="M24 18H28C28.5523 18 29 18.4477 29 19V20C29 21.1046 28.1046 22 27 22H24"
+                  stroke="currentColor"
+                  stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Качественный кофе</h3>
+            <p class="feature-description">
+              Профессиональные бариста всегда рады помочь с выбором напитков
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <rect
+                  x="4"
+                  y="8"
+                  width="24"
+                  height="18"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <path d="M4 12H28" stroke="currentColor" stroke-width="2" />
+                <circle cx="10" cy="18" r="1.5" fill="currentColor" />
+                <circle cx="16" cy="18" r="1.5" fill="currentColor" />
+                <circle cx="22" cy="18" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Для работы и встреч</h3>
+            <p class="feature-description">
+              Удобные кресла и рабочие места для комфортного времяпрепровождения
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16 8V16L22 19"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round" />
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Удобный график</h3>
+            <p class="feature-description">
+              Работаем до 23:00, чтобы вы могли насладиться вечерней атмосферой
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M16 4C16 4 24 8 24 14V22C24 24.2091 22.2091 26 20 26H12C9.79086 26 8 24.2091 8 22V14C8 8 16 4 16 4Z"
+                  stroke="currentColor"
+                  stroke-width="2" />
+                <path
+                  d="M13 16L15 18L19 14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Доступная среда</h3>
+            <p class="feature-description">
+              Лифт для маломобильных посетителей. Можно с собакой
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+      <div class="container">
+        <h2 class="section-title centered">Атмосфера Candle Coffee</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item" data-aos="fade-up">
+            <img
+              src="assets/coffee1.webp"
+              alt="Кофе с уникальной подачей"
+              loading="lazy" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+            <img
+              src="assets/coffee2.webp"
+              alt="Авторский латте-арт"
+              loading="lazy" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+            <img
+              src="assets/coffee3.webp"
+              alt="Кофейная атмосфера"
+              loading="lazy" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+            <img
+              src="assets/coffee4.webp"
+              alt="Интерьер кофейни"
+              loading="lazy" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+            <img
+              src="assets/coffee5.webp"
+              alt="Ассортимент напитков"
+              loading="lazy" />
+          </div>
+          <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
+            <img
+              src="assets/coffee6.webp"
+              alt="Уютное пространство"
+              loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Меню</h2>
+          <p class="section-subtitle">Напитки и блюда на любой вкус</p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-category">
+            <h3 class="menu-category-title">Кофе</h3>
+            <div class="menu-items">
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Капучино</span>
+                  <span class="menu-item-price">от 250 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Классический напиток с нежной молочной пеной
+                </p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Латте</span>
+                  <span class="menu-item-price">от 250 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Мягкий кофейный вкус с молоком
+                </p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Раф</span>
+                  <span class="menu-item-price">от 290 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Нежный напиток со сливками и ванилью
+                </p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Эспрессо-тоник</span>
+                  <span class="menu-item-price">от 280 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Освежающий кофейный напиток с тоником
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-category">
+            <h3 class="menu-category-title">Напитки</h3>
+            <div class="menu-items">
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Горячий шоколад</span>
+                  <span class="menu-item-price">от 280 ₽</span>
+                </div>
+                <p class="menu-item-description">Насыщенный и согревающий</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Лимонад</span>
+                  <span class="menu-item-price">от 250 ₽</span>
+                </div>
+                <p class="menu-item-description">Свежий домашний лимонад</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-category">
+            <h3 class="menu-category-title">Еда</h3>
+            <div class="menu-items">
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Чиабатта</span>
+                  <span class="menu-item-price">от 320 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Свежий хлеб с разными начинками
+                </p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Брускетта</span>
+                  <span class="menu-item-price">от 280 ₽</span>
+                </div>
+                <p class="menu-item-description">Хрустящий хлеб с топпингами</p>
+              </div>
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">Круассан</span>
+                  <span class="menu-item-price">от 250 ₽</span>
+                </div>
+                <p class="menu-item-description">
+                  Воздушная французская выпечка
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Отзывы гостей</h2>
+          <div class="rating">
+            <div class="stars">★★★★★</div>
+            <span class="rating-score">5.0</span>
+            <span class="rating-count">459 отзывов</span>
+          </div>
+        </div>
+
+        <div class="reviews-slider">
+          <div class="reviews-track">
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Татьяна</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Заходила на обед — осталась в восторге от еды. Взяла чиабатту с
+                ветчиной: свежий хлеб и ингредиенты. Место очень атмосферное
+                само по себе. Отличное место для перекуса.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Елена</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Красивое, уютное кафе, со вкусной едой и кофе. Приятный
+                персонал, обслуживание вежливое, а главное всё быстро.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Сергей</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Это место волшебно! Интерьер завораживает и расслабляет.
+                Атмосфера точно подходит нашему городу. Невероятно.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Дарья</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Уютное место, классная подача кофе с рисунками. Разнообразие
+                ассортимента, приветливый и вежливый персонал, декор красивый.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Владимир</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Брали чиабатту и лимонады, все очень вкусно. Приятный интерьер и
+                вежливый персонал. Отличное место для взрослых и детей.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Анастасия</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Очень вкусный горячий шоколад и кофе, интересная подача.
+                Определенно вернемся еще.
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">Валентина</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Вкусная брускетта, приятная музыка, красивый кофе. Рекомендую!
+              </p>
+            </div>
+
+            <div class="review-card">
+              <div class="review-header">
+                <div class="review-author">София</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+              <p class="review-text">
+                Очень уютная атмосфера в кофейне, приглушенный свет, романтика.
+                Подходит для приятных встреч с близкими. Вкусные напитки и
+                приятный персонал.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn prev" aria-label="Previous review">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M15 18L9 12L15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="slider-btn next" aria-label="Next review">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M9 18L15 12L9 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+      <div class="container">
+        <h2 class="section-title centered">Как нас найти</h2>
+
+        <div class="location-content">
+          <div class="location-info">
+            <div class="info-block">
+              <h3 class="info-title">Адрес</h3>
+              <p class="info-text">
+                Центральный микрорайон,<br />улица Коммунаров, 65<br />Краснодар
+              </p>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-title">Режим работы</h3>
+              <p class="info-text">Ежедневно<br />до 23:00</p>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-title">Особенности</h3>
+              <ul class="info-list">
+                <li>Доступен лифт для маломобильных гостей</li>
+                <li>Можно с питомцами</li>
+                <li>Wi-Fi для работы</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="map-container">
+            <div
+              id="map"
+              style="
+                width: 100%;
+                height: 100%;
+                min-height: 400px;
+                border-radius: 12px;
+                overflow: hidden;
+              ">
+              <script
+                src="https://api-maps.yandex.ru/2.1/?apikey=&lang=ru_RU"
+                type="text/javascript"></script>
+              <script type="text/javascript">
+                ymaps.ready(function () {
+                  var map = new ymaps.Map("map", {
+                    center: [45.0262, 38.97588],
+                    zoom: 16,
+                    controls: ["zoomControl"],
+                  });
+
+                  var placemark = new ymaps.Placemark(
+                    [45.0262, 38.97588],
+                    {
+                      balloonContent:
+                        "<strong>Candle Coffee</strong><br>Центральный микрорайон, улица Коммунаров, 65",
+                    },
+                    {
+                      preset: "islands#darkOrangeDotIcon",
+                    }
+                  );
+
+                  map.geoObjects.add(placemark);
+                  map.behaviors.disable("scrollZoom");
+                });
+              </script>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="footer-title">Candle Coffee</h3>
+            <p class="footer-text">Атмосферная кофейня в центре Краснодара</p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Адрес</h4>
+            <p class="footer-text">
+              Центральный микрорайон<br />улица Коммунаров, 65<br />Краснодар
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Режим работы</h4>
+            <p class="footer-text">Ежедневно<br />до 23:00</p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Информация</h4>
+            <nav class="footer-links">
+              <a href="agreement.html" class="footer-link"
+                >Согласие на обработку данных</a
+              >
+              <a href="privacy.html" class="footer-link"
+                >Политика конфиденциальности</a
+              >
+              <a href="marketing.html" class="footer-link"
+                >Рекламные материалы</a
+              >
+            </nav>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 Candle Coffee. Все права защищены.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
