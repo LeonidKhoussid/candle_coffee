@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Меню — Candle Coffee</title>
+    <meta
+      name="description"
+      content="Полное меню кофейни Candle Coffee: кофе, напитки, завтраки, паста, сэндвичи и десерты." />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .menu-page {
+        padding-top: 80px;
+        min-height: 100vh;
+        background: var(--color-dark);
+      }
+
+      .menu-hero {
+        padding: var(--spacing-2xl) 0 var(--spacing-xl);
+        text-align: center;
+        position: relative;
+      }
+
+      .menu-hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        color: var(--color-white);
+        margin-bottom: var(--spacing-sm);
+      }
+
+      .menu-categories {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .category-link {
+        padding: var(--spacing-sm) var(--spacing-md);
+        background: rgba(255, 107, 53, 0.1);
+        border: 1px solid var(--color-accent);
+        border-radius: var(--radius-md);
+        color: var(--color-accent);
+        font-weight: 500;
+        transition: all var(--transition);
+      }
+
+      .category-link:hover {
+        background: var(--color-accent);
+        color: var(--color-white);
+        transform: translateY(-2px);
+      }
+
+      .menu-section {
+        padding: var(--spacing-xl) 0;
+      }
+
+      .menu-section-title {
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        font-weight: 600;
+        color: var(--color-white);
+        margin-bottom: var(--spacing-lg);
+        text-align: center;
+        background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .menu-items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+      }
+
+      .menu-card {
+        background: var(--color-dark-alt);
+        padding: var(--spacing-md);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+        transition: all var(--transition);
+      }
+
+      .menu-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--color-accent);
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+      }
+
+      .menu-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .menu-card-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-white);
+      }
+
+      .menu-card-price {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--color-accent);
+        white-space: nowrap;
+        margin-left: var(--spacing-sm);
+      }
+
+      .menu-card-description {
+        color: var(--color-grey);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+
+      .size-variants {
+        display: flex;
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-sm);
+      }
+
+      .size-variant {
+        flex: 1;
+        text-align: center;
+        padding: var(--spacing-xs);
+        background: rgba(255, 107, 53, 0.05);
+        border-radius: var(--radius-sm);
+      }
+
+      .size-label {
+        display: block;
+        font-size: 0.875rem;
+        color: var(--color-grey);
+        margin-bottom: 2px;
+      }
+
+      .size-price {
+        display: block;
+        font-weight: 600;
+        color: var(--color-accent);
+      }
+
+      .back-to-home {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        color: var(--color-accent);
+        font-weight: 500;
+        margin-bottom: var(--spacing-lg);
+        transition: color var(--transition);
+      }
+
+      .back-to-home:hover {
+        color: var(--color-accent-light);
+      }
+
+      @media (max-width: 768px) {
+        .menu-items-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">Candle Coffee</div>
+          <nav class="nav">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="index.html#about" class="nav-link">О нас</a>
+            <a href="menu.html" class="nav-link">Меню</a>
+            <a href="index.html#reviews" class="nav-link">Отзывы</a>
+            <a href="index.html#location" class="nav-link">Контакты</a>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Главная</a>
+        <a href="index.html#about" class="mobile-nav-link">О нас</a>
+        <a href="menu.html" class="mobile-nav-link">Меню</a>
+        <a href="index.html#reviews" class="mobile-nav-link">Отзывы</a>
+        <a href="index.html#location" class="mobile-nav-link">Контакты</a>
+      </nav>
+    </div>
+
+    <div class="menu-page">
+      <div class="container">
+        <a href="index.html" class="back-to-home">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Вернуться на главную
+        </a>
+
+        <!-- Menu Hero -->
+        <div class="menu-hero">
+          <h1>Полное меню</h1>
+          <p class="section-subtitle">Кофе с любовью для самых лучших</p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="menu-categories">
+          <a href="#coffee" class="category-link">Кофе</a>
+          <a href="#cold-coffee" class="category-link">Холодный кофе</a>
+          <a href="#specialty" class="category-link">Авторские напитки</a>
+          <a href="#tea" class="category-link">Чай</a>
+          <a href="#milk-drinks" class="category-link">Молочные напитки</a>
+          <a href="#lemonades" class="category-link">Лимонады</a>
+          <a href="#breakfast" class="category-link">Завтраки</a>
+          <a href="#food" class="category-link">Еда</a>
+        </div>
+
+        <!-- Кофе -->
+        <section id="coffee" class="menu-section">
+          <h2 class="menu-section-title">Кофе</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Эспрессо</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">30мл</span>
+                  <span class="size-price">190₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Дрип</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">250мл</span>
+                  <span class="size-price">190₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">230₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Американо</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">250мл</span>
+                  <span class="size-price">220₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">270₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">310₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Флэт уайт</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">250мл</span>
+                  <span class="size-price">270₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Капучино</span>
+              </div>
+              <p class="menu-card-description">Классический напиток с нежной молочной пеной</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">250мл</span>
+                  <span class="size-price">260₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">310₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Латте</span>
+              </div>
+              <p class="menu-card-description">Мягкий кофейный вкус с молоком</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">310₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Раф</span>
+              </div>
+              <p class="menu-card-description">Нежный напиток со сливками и ванилью</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">390₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Холодный кофе -->
+        <section id="cold-coffee" class="menu-section">
+          <h2 class="menu-section-title">Холодный кофе</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Айс-латте</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">320₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">430₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Эспрессо тоник</span>
+              </div>
+              <p class="menu-card-description">Освежающий кофейный напиток с тоником</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">320₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">430₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Айс-бамбл</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">340₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">440₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Авторские напитки -->
+        <section id="specialty" class="menu-section">
+          <h2 class="menu-section-title">Авторские напитки</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Арахисовый латте</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Баунти</span>
+                <span class="menu-card-price">380₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Раф нутелла</span>
+                <span class="menu-card-price">410₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Орехово-медовый раф</span>
+                <span class="menu-card-price">420₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Тирамису</span>
+                <span class="menu-card-price">410₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Малиновая айс-матча</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Облепиховый чай</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Чай -->
+        <section id="tea" class="menu-section">
+          <h2 class="menu-section-title">Чай</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Зелёный с жасмином</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">190₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">370₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Молочный улун</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">210₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">380₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Сенча</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">210₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">380₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чёрный с чабрецом</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">190₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">370₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Мелисса-мята</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">210₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">380₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Матча латте</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">320₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Анчан</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">210₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">800мл</span>
+                  <span class="size-price">380₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Молочные напитки -->
+        <section id="milk-drinks" class="menu-section">
+          <h2 class="menu-section-title">Молочные напитки</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Какао</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">250мл</span>
+                  <span class="size-price">210₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">270₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">290₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Молочный коктейль</span>
+              </div>
+              <p class="menu-card-description">Насыщенный и согревающий</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">410₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Банановый</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">410₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Шоколадный</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">410₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Клубничный</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">350₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">400мл</span>
+                  <span class="size-price">410₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Лимонады -->
+        <section id="lemonades" class="menu-section">
+          <h2 class="menu-section-title">Лимонады</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Классический</span>
+              </div>
+              <p class="menu-card-description">Свежий домашний лимонад</p>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">390₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">1000мл</span>
+                  <span class="size-price">690₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Малина-мята</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">410₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">1000мл</span>
+                  <span class="size-price">690₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Черника-огурец</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">430₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">1000мл</span>
+                  <span class="size-price">720₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Вишнёвый</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">430₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">1000мл</span>
+                  <span class="size-price">720₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Манго-маракуйя</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">500мл</span>
+                  <span class="size-price">390₽</span>
+                </div>
+                <div class="size-variant">
+                  <span class="size-label">1000мл</span>
+                  <span class="size-price">690₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Холодные напитки -->
+        <section class="menu-section">
+          <h2 class="menu-section-title">Холодные напитки</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чай черника-ежевика</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">330₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чай малина-мята</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">330₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чай манго-маракуйя</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">330₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Айс матча латте</span>
+              </div>
+              <div class="size-variants">
+                <div class="size-variant">
+                  <span class="size-label">300мл</span>
+                  <span class="size-price">390₽</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Завтраки -->
+        <section id="breakfast" class="menu-section">
+          <h2 class="menu-section-title">Завтраки</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Английский завтрак</span>
+                <span class="menu-card-price">490₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Вафли с красной рыбой</span>
+                <span class="menu-card-price">490₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Брускеты с красной рыбой</span>
+                <span class="menu-card-price">460₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Овсянка с фруктами</span>
+                <span class="menu-card-price">310₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Сырники</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Еда -->
+        <section id="food" class="menu-section">
+          <h2 class="menu-section-title">Паста</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Карбонара</span>
+                <span class="menu-card-price">490₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Фетучини с курицей</span>
+                <span class="menu-card-price">490₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Пенне с томатами и базиликом</span>
+                <span class="menu-card-price">460₽</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="menu-section-title" style="margin-top: var(--spacing-2xl)">Сэндвичи</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чиабатта с курицей</span>
+                <span class="menu-card-price">310₽</span>
+              </div>
+              <p class="menu-card-description">Свежий хлеб с сочной курицей</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чиабатта с ветчиной</span>
+                <span class="menu-card-price">290₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Чиабатта с тунцом</span>
+                <span class="menu-card-price">310₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Тост с курицей</span>
+                <span class="menu-card-price">300₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Тост с ветчиной</span>
+                <span class="menu-card-price">280₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Ролл с красной рыбой</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="menu-section-title" style="margin-top: var(--spacing-2xl)">Круассаны</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Круассан</span>
+                <span class="menu-card-price">200₽</span>
+              </div>
+              <p class="menu-card-description">Воздушная французская выпечка</p>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Круассан с ветчиной</span>
+                <span class="menu-card-price">360₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Круассан с курицей</span>
+                <span class="menu-card-price">370₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Круассан с красной рыбой</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="menu-section-title" style="margin-top: var(--spacing-2xl)">Салаты</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Цезарь с курицей</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Греческий</span>
+                <span class="menu-card-price">390₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Летний с курицей</span>
+                <span class="menu-card-price">380₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Овощной</span>
+                <span class="menu-card-price">210₽</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="menu-section-title" style="margin-top: var(--spacing-2xl)">Сладкое</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Вафли с карамелью</span>
+                <span class="menu-card-price">320₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Вафли с нутеллой и фруктами</span>
+                <span class="menu-card-price">420₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Вафли с мороженым</span>
+                <span class="menu-card-price">350₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Панкейк</span>
+                <span class="menu-card-price">310₽</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="menu-section-title" style="margin-top: var(--spacing-2xl)">Дополнительно</h2>
+          <div class="menu-items-grid">
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Топпинг на выбор</span>
+                <span class="menu-card-price">90₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Нутелла</span>
+                <span class="menu-card-price">150₽</span>
+              </div>
+            </div>
+
+            <div class="menu-card">
+              <div class="menu-card-header">
+                <span class="menu-card-name">Ягоды сезонные</span>
+                <span class="menu-card-price">150₽</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3 class="footer-title">Candle Coffee</h3>
+            <p class="footer-text">Атмосферная кофейня в центре Краснодара</p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Адрес</h4>
+            <p class="footer-text">
+              Центральный микрорайон<br />улица Коммунаров, 65<br />Краснодар
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Режим работы</h4>
+            <p class="footer-text">Ежедневно<br />до 23:00</p>
+          </div>
+
+          <div class="footer-section">
+            <h4 class="footer-heading">Информация</h4>
+            <nav class="footer-links">
+              <a href="agreement.html" class="footer-link">Согласие на обработку данных</a>
+              <a href="privacy.html" class="footer-link">Политика конфиденциальности</a>
+              <a href="marketing.html" class="footer-link">Рекламные материалы</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 Candle Coffee. Все права защищены.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

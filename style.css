@@ -1,4 +1,9 @@
 /* ========================================
+   Google Fonts Import
+   ======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ========================================
    CSS Variables
    ======================================== */
 :root {
@@ -15,6 +20,11 @@
     --color-grey: #c5b8d8;
     --color-grey-dark: #9b8db5;
     --color-border: rgba(255, 107, 53, 0.2);
+
+    /* Typography */
+    --font-serif: 'Playfair Display', 'Cormorant Garamond', serif;
+    --font-sans: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -48,7 +58,7 @@ html {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-family: var(--font-body);
     background: linear-gradient(135deg, #0f0a1e 0%, #1a1229 50%, #251b3a 100%);
     background-attachment: fixed;
     color: var(--color-grey);
@@ -56,6 +66,7 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
+    letter-spacing: 0.01em;
 }
 
 body::before {
@@ -103,6 +114,28 @@ a {
     text-decoration: none;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-white);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h3 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 3vw, 1.5rem); }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+}
+
 /* ========================================
    Layout Utilities
    ======================================== */
@@ -120,11 +153,12 @@ a {
 }
 
 .section-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 700;
     color: var(--color-white);
     margin-bottom: var(--spacing-sm);
-    letter-spacing: -0.02em;
+    letter-spacing: 0.03em;
 }
 
 .section-title.centered {
@@ -133,9 +167,12 @@ a {
 }
 
 .section-subtitle {
+    font-family: var(--font-body);
     font-size: 1.125rem;
+    font-weight: 300;
     color: var(--color-grey);
     max-width: 600px;
+    letter-spacing: 0.02em;
     margin: 0 auto;
 }
 
@@ -163,10 +200,11 @@ a {
 }
 
 .logo {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
     color: var(--color-white);
-    letter-spacing: -0.02em;
+    letter-spacing: 0.05em;
 }
 
 .nav {
@@ -175,11 +213,13 @@ a {
 }
 
 .nav-link {
+    font-family: var(--font-sans);
     color: var(--color-grey);
     font-size: 0.9375rem;
     font-weight: 500;
     transition: color var(--transition);
     position: relative;
+    letter-spacing: 0.03em;
 }
 
 .nav-link:hover {
@@ -284,18 +324,22 @@ a {
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 6vw, 5rem);
     font-weight: 700;
     color: var(--color-white);
     margin-bottom: var(--spacing-md);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
 }
 
 .hero-subtitle {
+    font-family: var(--font-body);
     font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 300;
     color: var(--color-grey);
     margin-bottom: var(--spacing-lg);
+    letter-spacing: 0.02em;
 }
 
 .hero-hours {
@@ -311,6 +355,30 @@ a {
     font-size: 0.9375rem;
     box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
     animation: glow 3s ease-in-out infinite;
+}
+
+.hero-cta {
+    font-family: var(--font-sans);
+    display: inline-block;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-accent);
+    transition: all var(--transition);
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+}
+
+.hero-cta:hover {
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
 }
 
 @keyframes glow {
@@ -355,7 +423,7 @@ a {
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--spacing-lg);
     margin-top: var(--spacing-xl);
 }
@@ -393,10 +461,12 @@ a {
 }
 
 .feature-title {
-    font-size: 1.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
     font-weight: 600;
     color: var(--color-white);
     margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.02em;
 }
 
 .feature-description {
@@ -526,14 +596,16 @@ a {
 }
 
 .menu-category-title {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
     background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-sm);
+    letter-spacing: 0.02em;
     border-bottom: 2px solid;
     border-image: linear-gradient(90deg, var(--color-accent), var(--color-secondary)) 1;
 }
@@ -563,9 +635,11 @@ a {
 }
 
 .menu-item-name {
+    font-family: var(--font-sans);
     font-size: 1.125rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-white);
+    letter-spacing: 0.01em;
 }
 
 .menu-item-price {
@@ -578,6 +652,39 @@ a {
     font-size: 0.9375rem;
     color: var(--color-grey);
     line-height: 1.5;
+}
+
+.menu-cta-button {
+    font-family: var(--font-sans);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-accent);
+    transition: all var(--transition);
+    box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+}
+
+.menu-cta-button:hover {
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-secondary));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4);
+}
+
+.menu-cta-button svg {
+    transition: transform var(--transition);
+}
+
+.menu-cta-button:hover svg {
+    transform: translateX(4px);
 }
 
 .price-note {
@@ -677,9 +784,11 @@ a {
 }
 
 .review-author {
+    font-family: var(--font-sans);
     font-weight: 600;
     color: var(--color-white);
     font-size: 1.125rem;
+    letter-spacing: 0.01em;
 }
 
 .review-stars {
@@ -763,11 +872,13 @@ a {
 }
 
 .info-title {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 700;
     background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    letter-spacing: 0.02em;
     background-clip: text;
     margin-bottom: var(--spacing-sm);
 }
@@ -845,16 +956,20 @@ a {
 }
 
 .footer-title {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: var(--font-serif);
+    font-size: 1.625rem;
+    font-weight: 700;
     color: var(--color-white);
     margin-bottom: var(--spacing-xs);
+    letter-spacing: 0.03em;
 }
 
 .footer-heading {
+    font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 600;
     color: var(--color-white);
+    letter-spacing: 0.02em;
 }
 
 .footer-text {
@@ -965,6 +1080,12 @@ body::after {
     }
 }
 
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .nav {
         display: none;
@@ -980,6 +1101,16 @@ body::after {
 
     .hero-title {
         font-size: 2.5rem;
+    }
+
+    .hero-cta {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: 1rem;
+    }
+
+    .menu-cta-button {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: 1rem;
     }
 
     .features-grid {
